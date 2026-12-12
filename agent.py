@@ -10,13 +10,10 @@ from bs4 import BeautifulSoup
 ## Early enough to update.
 
 ## Also, let's be honest. Anyone who's actually vibe coded knows you
-## need to already know what you're doing (but kinda need a buddy who can help cut
-## down on the workload).
+## need to already know what you're doing (but kinda need a collaborator* who can help cut
+## down on the workload and has more knowledge than you).
 ## The cat's out of the bag - coding with an AI agent is actually really
 ## fucking terrible unless you have a decent amount of knowledge already.
-
-## My favorite drygrip:
-## https://www.youtube.com/watch?v=oTPHjMfZU9Q
 
 
 ## If run, a requests.exceptions.JSONDecodeError occurs. (Wow, really!?)
