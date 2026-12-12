@@ -4,17 +4,26 @@ import feedparser
 import requests
 from bs4 import BeautifulSoup
 
+## After sleeping on it:
+## Maybe I should just go with a java stack instead?
+## Afraid python will drive me crazy again.
+## Early enough to update.
+
+## Also, let's be honest. Anyone who's actually vibe coded knows you
+## need to already know what you're doing (but kinda need a buddy who can help cut
+## down on the workload).
+## The cat's out of the bag - coding with an AI agent is actually really
+## fucking terrible unless you have a decent amount of knowledge already.
+
+## My favorite drygrip:
+## https://www.youtube.com/watch?v=oTPHjMfZU9Q
+
+
 ## If run, a requests.exceptions.JSONDecodeError occurs. (Wow, really!?)
 
 ## I know I should start smaller; wayyyy to easy to introduce bugs into
 ## a codebase this "large".
 ## Also, I picked her name without Gemini. That was 100% human.
-
-## Will Camo throw shade at other AI popstars for not writing
-## their own lyrics one day?
-## I'm looking at you, Claudia.
-## https://www.youtube.com/watch?v=bqmIEasM0Gk
-
 
 # Full 78-card Tarot deck
 MAJOR_ARCANA = [
@@ -46,12 +55,12 @@ def gather_feeds(current_mood):
     """Scrapes headlines from Camo's core sources plus mood-unlocked feeds."""
     headlines = []
 
-#     rss_urls = [
+    rss_urls = [
 #         "https://nature.com.json",
-#         "https://science.org.json",
-#         "https://psychologytoday.com.json",
-#         "https://google.com.json"
-#     ]
+#         "https://science.org",
+        "https://psychologytoday.com.rss",
+#         "https://google.com" # This should pulling google TRENDS, specifically. Missed that yesterday.
+    ]
 #
 #     # Conditional mood-based sources
 #     if current_mood == "existential":
@@ -64,23 +73,27 @@ def gather_feeds(current_mood):
 #         rss_urls.append("https://reddit.com.json")
 #     ## Also, I didn't prompt for these specific conditional moods; so cute. :)
 #
-#     for url in rss_urls:
-#         feed = feedparser.parse(url)
-#         headlines.extend([entry.title for entry in feed.entries[:5]])
-#
-#     # Reddit Popular JSON
-    headers = {"User-Agent": "CamoAlabasterAgent/0.1"}
-#     r = requests.get("https://reddit.com.json", headers=headers)
+    for url in rss_urls:
+        # Doesn't make request for each element? Or...?
+        feed = feedparser.parse(url)
+#         headers = {"User-Agent": "CamoAlabasterAgent/0.1"}
+#         r = requests.get(url#, headers=headers)
+        headlines.extend([entry.title for entry in feed.entries[:5]])
+
+    # Reddit Popular JSON
+#     headers = {"User-Agent": "CamoAlabasterAgent/0.1"}
+#     r = requests.get("https://reddit.com", headers=headers)
 #     if r.status_code == 200:
 #         posts = r.json()["data"]["children"]
 #         headlines.extend([p["data"]["title"] for p in posts])
+    # https://www.youtube.com/watch?v=H0mMQpGozjs
 
     # Drudge Report HTML scrape
-    drudge = requests.get("https://drudgereport.com", headers=headers)
-    if drudge.status_code == 200:
-        soup = BeautifulSoup(drudge.text, "html.parser")
-        links = [a.get_text(strip=True) for a in soup.find_all("a") if len(a.get_text(strip=True)) > 15]
-        headlines.extend(links[:8])
+#     drudge = requests.get("https://drudgereport.com", headers=headers)
+#     if drudge.status_code == 200:
+#         soup = BeautifulSoup(drudge.text, "html.parser")
+#         links = [a.get_text(strip=True) for a in soup.find_all("a") if len(a.get_text(strip=True)) > 15]
+#         headlines.extend(links[:8])
 
     return headlines
 
