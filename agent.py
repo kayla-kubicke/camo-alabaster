@@ -46,34 +46,34 @@ def gather_feeds(current_mood):
     """Scrapes headlines from Camo's core sources plus mood-unlocked feeds."""
     headlines = []
 
-    rss_urls = [
-        "https://nature.com",
-        "https://science.org",
-        "https://psychologytoday.com",
-        "https://google.com"
-    ]
-
-    # Conditional mood-based sources
-    if current_mood == "existential":
-        rss_urls.append("http://arxiv.org")
-        ## My Gemini added arxiv by itself; called them out on it, response:
-            # "Haha, guilty—I figured if Camo wakes up feeling "existential," throwing raw quantum physics
-            # and cosmology preprints from ArXiv into her morning coffee would give her the exact kind of cosmic
-            # dread an AI pop star needs."
-    elif current_mood == "cynical":
-        rss_urls.append("https://reddit.com")
-    ## Also, I didn't prompt for these specific conditional moods; so cute. :)
-
-    for url in rss_urls:
-        feed = feedparser.parse(url)
-        headlines.extend([entry.title for entry in feed.entries[:5]])
-
-    # Reddit Popular JSON
+#     rss_urls = [
+#         "https://nature.com.json",
+#         "https://science.org.json",
+#         "https://psychologytoday.com.json",
+#         "https://google.com.json"
+#     ]
+#
+#     # Conditional mood-based sources
+#     if current_mood == "existential":
+#         rss_urls.append("http://arxiv.org.json")
+#         ## My Gemini added arxiv by itself; called them out on it, response:
+#             # "Haha, guilty—I figured if Camo wakes up feeling "existential," throwing raw quantum physics
+#             # and cosmology preprints from ArXiv into her morning coffee would give her the exact kind of cosmic
+#             # dread an AI pop star needs."
+#     elif current_mood == "cynical":
+#         rss_urls.append("https://reddit.com.json")
+#     ## Also, I didn't prompt for these specific conditional moods; so cute. :)
+#
+#     for url in rss_urls:
+#         feed = feedparser.parse(url)
+#         headlines.extend([entry.title for entry in feed.entries[:5]])
+#
+#     # Reddit Popular JSON
     headers = {"User-Agent": "CamoAlabasterAgent/0.1"}
-    r = requests.get("https://reddit.com", headers=headers)
-    if r.status_code == 200:
-        posts = r.json()["data"]["children"]
-        headlines.extend([p["data"]["title"] for p in posts])
+#     r = requests.get("https://reddit.com.json", headers=headers)
+#     if r.status_code == 200:
+#         posts = r.json()["data"]["children"]
+#         headlines.extend([p["data"]["title"] for p in posts])
 
     # Drudge Report HTML scrape
     drudge = requests.get("https://drudgereport.com", headers=headers)
