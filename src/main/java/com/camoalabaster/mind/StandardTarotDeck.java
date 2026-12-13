@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.random.RandomGenerator;
 
+// The actual tarot card deck object; responsible for selecting a card too.
 public class StandardTarotDeck implements OracleDeck<TarotCard> {
 
     private static final List<String> MAJOR_NAMES = List.of(
@@ -18,6 +19,9 @@ public class StandardTarotDeck implements OracleDeck<TarotCard> {
             "The Devil", "The Tower", "The Star", "The Moon", "The Sun",
             "Judgement", "The World"
     );
+
+    // Don't know why Gem didn't make a suit list. Info is sitting in buidlFullDeck()
+    // in a for loop.
 
     private static final List<String> RANKS = List.of(
             "Ace", "Two", "Three", "Four", "Five", "Six", "Seven",
@@ -34,11 +38,14 @@ public class StandardTarotDeck implements OracleDeck<TarotCard> {
     }
 
     // Overloaded constructor makes deterministic unit testing easy
+    // TODO: Prehaps, I want to update the seed to something... specific.
     public StandardTarotDeck(RandomGenerator random) {
         this.random = random;
         this.deck = buildFullDeck();
     }
 
+    // Asked about the CardTemplate vs TarotCard design choice.
+    // I see the choice both ways, just kept it the way it was.
     private List<CardTemplate> buildFullDeck() {
         List<CardTemplate> cards = new ArrayList<>(78);
 

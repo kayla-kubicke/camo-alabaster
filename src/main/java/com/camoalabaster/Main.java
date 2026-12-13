@@ -11,7 +11,7 @@ public class Main {
         System.out.println("=== Camo Alabaster: Morning Tarot Pull ===");
         for (int i = 1; i <= 3; i++) {
             TarotCard pull = deck.draw();
-            System.out.println("Pull " + i + ": " + pull.summary());
+            System.out.println("Pull " + i + ": " + pull.description());
         }
     }
 }

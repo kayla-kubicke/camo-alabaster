@@ -1,11 +1,16 @@
 package com.camoalabaster.model;
 
+// Gem's description:
+// "An immutable Java record holding the card's name, arcana/suit,
+// and orientation, with a clean formatter for her diary prompts."
+
+// The tarot card object, basically.
 public record TarotCard(
         String name,
         Arcana arcana,
         Suit suit,
         boolean reversed
-) implements OracleDraw {
+) implements CardCharacteristics {
 
     public enum Arcana {
         MAJOR, MINOR
@@ -16,16 +21,16 @@ public record TarotCard(
     }
 
     @Override
-    public String label() {
+    public String orientation() {
         String orientation = reversed ? "Reversed" : "Upright";
         return name + " (" + orientation + ")";
     }
 
     @Override
-    public String summary() {
+    public String description() {
         String type = (arcana == Arcana.MAJOR)
                 ? "Major Arcana"
                 : "Minor Arcana - " + suit.name();
-        return label() + " [" + type + "]";
+        return orientation() + " [" + type + "]";
     }
 }
