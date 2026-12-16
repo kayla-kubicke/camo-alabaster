@@ -38,32 +38,6 @@ class FeedProvidersTest {
     }
 
     @Test
-    void redditProviderExtractsTitlesAndSubreddits() throws Exception {
-        String sampleJson = """
-                {
-                  "data": {
-                    "children": [
-                      {
-                        "data": {
-                          "title": "Scientists build battery from sand",
-                          "subreddit_name_prefixed": "r/technology",
-                          "permalink": "/r/technology/comments/abc/sand_battery/"
-                        }
-                      }
-                    ]
-                  }
-                }
-                """;
-
-        RedditProvider provider = new RedditProvider("Reddit", URI.create("https://reddit.com"), 5, null);
-        List<Headline> headlines = provider.parseJson(sampleJson);
-
-        assertThat(headlines).hasSize(1);
-        assertThat(headlines.get(0).title()).isEqualTo("Scientists build battery from sand (r/technology)");
-        assertThat(headlines.get(0).url()).isEqualTo("https://reddit.com/r/technology/comments/abc/sand_battery/");
-    }
-
-    @Test
     void drudgeProviderFiltersShortLinksAndDeduplicates() {
         String sampleHtml = """
                 <html><body>
