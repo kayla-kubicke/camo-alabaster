@@ -4,6 +4,11 @@ import com.camoalabaster.mind.OracleDeck;
 import com.camoalabaster.mind.StandardTarotDeck;
 import com.camoalabaster.model.TarotCard;
 
+// Ingestion imports to sanity check calls.
+import com.camoalabaster.ingestion.DrudgeProvider;
+import com.camoalabaster.ingestion.RssFeedProvider;
+import com.camoalabaster.ingestion.RedditProvider;
+
 public class Main {
     public static void main(String[] args) {
         OracleDeck<TarotCard> deck = new StandardTarotDeck();
@@ -13,5 +18,32 @@ public class Main {
             TarotCard pull = deck.draw();
             System.out.println("Pull " + i + ": " + pull.description());
         }
+
+        // Just making sure some of the basic calls work before moving forward.
+        // Also, I know my git commit message is kinda terrible.
+        // Basic Drudge call:
+        DrudgeProvider drudgeTestCall = new DrudgeProvider(2);
+        System.out.println(drudgeTestCall.fetch());
+        // This works.
+
+        // Example RSS call:
+        // RssFeedProvider rssTestCall = new RssFeedProvider("Nature", "https://nature.com", 1);
+        // System.out.println(rssTestCall.fetch());
+        // Runtime exception; HTTP 301
+        RssFeedProvider rssTestCall = new RssFeedProvider("Nature", "https://www.nature.com/nature.rss", 1);
+        System.out.println(rssTestCall.fetch());
+        // Works, but this warning is displayed.
+        // SLF4J: No SLF4J providers were found.
+        //        SLF4J: Defaulting to no-operation (NOP) logger implementation
+        // SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+
+        // Should check the rest at some point. That might be wise...
+
+        // Basic reddit call:
+        // RedditProvider redditTestCall = new RedditProvider("Reddit", "https://reddit.com", 1);
+        // System.out.println(redditTestCall.fetch());
+        // Nope. reddit murdered their rss feed. Nevermind. Can't keep that.
+
+        // Also also, just going let this branch dangle...
     }
 }
