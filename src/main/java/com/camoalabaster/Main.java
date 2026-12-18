@@ -44,6 +44,7 @@ public class Main {
         // SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
 
         // Ugh... psychology today's rss feed is dead too. Hm...
+        // Forget it, just need to refactor ingestion for the right combination of content.
 
         RssFeedProvider nextRssTestCall = new RssFeedProvider("Science", "https://www.science.org/rss/news_current.xml", 1);
         System.out.println(nextRssTestCall.fetch());
