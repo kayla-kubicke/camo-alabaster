@@ -27,16 +27,26 @@ public class Main {
         // This works.
 
         // Example RSS call:
-        // RssFeedProvider rssTestCall = new RssFeedProvider("Nature", "https://nature.com", 1);
-        // System.out.println(rssTestCall.fetch());
+         RssFeedProvider rssTestCall = new RssFeedProvider("Nature", "https://nature.com", 1);
+         System.out.println(rssTestCall.fetch());
         // Runtime exception; HTTP 301
-        RssFeedProvider rssTestCall = new RssFeedProvider("Nature", "https://www.nature.com/nature.rss", 1);
-        System.out.println(rssTestCall.fetch());
+
         // Works, but this warning is displayed.
         // SLF4J: No SLF4J providers were found.
         //        SLF4J: Defaulting to no-operation (NOP) logger implementation
         // SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
 
+        RssFeedProvider anotherRssTestCall = new RssFeedProvider("Nature", "https://www.nature.com/nature.rss", 1);
+        System.out.println(anotherRssTestCall.fetch());
+        // Works but displays this error. (I don't even know if this is the rss feed "we" will end up using.)
+        // SLF4J: No SLF4J providers were found.
+        //        SLF4J: Defaulting to no-operation (NOP) logger implementation
+        // SLF4J: See https://www.slf4j.org/codes.html#noProviders for further details.
+
+        // Ugh... psychology today's rss feed is dead too. Hm...
+
+        RssFeedProvider nextRssTestCall = new RssFeedProvider("Science", "https://www.science.org/rss/news_current.xml", 1);
+        System.out.println(nextRssTestCall.fetch());
         // Should check the rest at some point. That might be wise...
 
         // Basic reddit call:
